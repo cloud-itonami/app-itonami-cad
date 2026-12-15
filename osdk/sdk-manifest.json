@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cad-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCad",
+  "ontologySha256": "770d350088ff53356b39852ff0756a3a631b3ccf7f6e1d87bd06bca3748bc01d",
+  "ontologyMetadataSha256": "1041ac0c9f3e0c1f2b4f13ffb3f33e6da7d2c4a7dfaddf682f667a4a064ba772",
+  "sdkTreeSha256": "82db932835a64357808622c3766194b31d1bb88cc17a2064cfceeb795eb06ef6",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "1dbb88c535ef75d8656f82f3aacc8fe01a05d6e53714eb07c224d3bfc75dffc8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "db306ba21315c2162aa15c32401719ba0760125da52ea520fc65d7ea49a312db"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "908d7fdb2d7daa8f7dd3ca96eec2f41d92d4069ecdd31fa3fc7c1042135c3485"
+    },
+    {
+      "path": "sdk/ontology/actions/capturePrecisionSnap.ts",
+      "sha256": "03c0c372e6c065750935ecb6a77827628f695cd5d1440207c1b63e99d4d18cf1"
+    },
+    {
+      "path": "sdk/ontology/actions/extrudeLoftSection.ts",
+      "sha256": "ff984b115884e0f41162ec141e6305c7fcffa4b39b490b10e2db9efa02955120"
+    },
+    {
+      "path": "sdk/ontology/actions/migrateProjectDocument.ts",
+      "sha256": "f56222e3f0a0f95a7a0068a9388268dcd649ccf63377816877e7c0f075967be3"
+    },
+    {
+      "path": "sdk/ontology/actions/recordFeatureHistory.ts",
+      "sha256": "2a54530cfc69a53bf9e9b70bb09563a9557d7513d5be52e04681cfd392be6a62"
+    },
+    {
+      "path": "sdk/ontology/actions/solveDimensionalSketch.ts",
+      "sha256": "4909e28502608ae59d4a6d60daade284fb8c6590b29872e5d7824bd4168d0685"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e323b4aece3c7d7a4952292e392fe3a042953f83b678ff36d0ebef0192cc6c33"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3f3282907febb468a262204d7bd2d6a31c54f2cd714806f09cdf2ba534a4a21e"
+    },
+    {
+      "path": "sdk/ontology/objects/DimensionalSketch.ts",
+      "sha256": "77d1e6ead5840689ae2709f272ed5eb0382c4238c0c45e49c389b5e098d2587f"
+    },
+    {
+      "path": "sdk/ontology/objects/ExtrudedSolid.ts",
+      "sha256": "1c5325390e8c17b2d104795830c5af9bbe808a9ed702b73af0cfb17d53242c7a"
+    },
+    {
+      "path": "sdk/ontology/objects/FeatureHistoryEntry.ts",
+      "sha256": "1ea798d9c474655beb039a9ff0374d960bbb0dc9221b831243038bc1cd348e3c"
+    },
+    {
+      "path": "sdk/ontology/objects/KamiProject.ts",
+      "sha256": "c77835307008aeb65e0530e26789b092d800bad0e6614f72c33e3336f7de92e8"
+    },
+    {
+      "path": "sdk/ontology/objects/LoftSection.ts",
+      "sha256": "231e86545ae355d95b775f4429e65ed989c221f6014db3ba0572d266b8735178"
+    },
+    {
+      "path": "sdk/ontology/objects/PrecisionSnap.ts",
+      "sha256": "fe211fdb6c5586d7c069c073cf46a9d78e090e82e133c57201aebcd04c85e1bc"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

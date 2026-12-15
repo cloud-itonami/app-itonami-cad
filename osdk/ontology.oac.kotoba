@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cad
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kamicadauthoring.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cad")
+  (:iri-base "https://itonami.cloud/ns/kami-cad-authoring#")
+
+  (class :kami-cad-authoring/KamiProject
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-cad-authoring/DomainGovernedArtifact])
+    (:primary-key :kami-cad-authoring/entityId)
+    (:required [:kami-cad-authoring/entityId :kami-cad-authoring/documentVersion :kami-cad-authoring/projectName :kami-cad-authoring/lastModifiedAt :kami-cad-authoring/isMigrated])
+    (:invariant "A KamiProject must always carry a valid documentVersion >= 1 and must not contain orphaned loft sections without a parent project reference.")
+    (:meaning "Root aggregate"))
+
+  (class :kami-cad-authoring/LoftSection
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-cad-authoring/DomainGovernedArtifact])
+    (:primary-key :kami-cad-authoring/entityId)
+    (:required [:kami-cad-authoring/entityId :kami-cad-authoring/sectionIndex :kami-cad-authoring/controlPointCount :kami-cad-authoring/isClosed :kami-cad-authoring/sketchConstraintCount])
+    (:invariant "A DimensionalSketch is only valid when isSolved is true and solverIterations is within the engine's convergence limit; the app never solves")
+    (:meaning "Geometry kernel boundary"))
+
+  (class :kami-cad-authoring/DimensionalSketch
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-cad-authoring/DomainGovernedArtifact])
+    (:primary-key :kami-cad-authoring/entityId)
+    (:required [:kami-cad-authoring/entityId :kami-cad-authoring/lineCount :kami-cad-authoring/constraintCount :kami-cad-authoring/isSolved :kami-cad-authoring/solverIterations])
+    (:invariant "FeatureHistoryEntry sequenceNumbers must be strictly monotonically increasing within a project, and only isReplayable entries may be replaye")
+    (:meaning "Non-destructive editing"))
+
+  (class :kami-cad-authoring/ExtrudedSolid
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-cad-authoring/DomainGovernedArtifact])
+    (:primary-key :kami-cad-authoring/entityId)
+    (:required [:kami-cad-authoring/entityId :kami-cad-authoring/volume :kami-cad-authoring/surfaceArea :kami-cad-authoring/booleanOperationType :kami-cad-authoring/isManifold])
+    (:invariant "An ExtrudedSolid with a non-null booleanOperationType must reference at least one sibling solid; isManifold must be true before the solid is")
+    (:meaning "Solid assembly"))
+
+  (class :kami-cad-authoring/FeatureHistoryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-cad-authoring/DomainGovernedArtifact])
+    (:primary-key :kami-cad-authoring/entityId)
+    (:required [:kami-cad-authoring/entityId :kami-cad-authoring/sequenceNumber :kami-cad-authoring/operationKind :kami-cad-authoring/appliedAt :kami-cad-authoring/isReplayable])
+    (:invariant "A PrecisionSnap must have all three coordinates (snapX, snapY, snapZ) populated and referenceType must be one of the recognized geometric re")
+    (:meaning "Authoring accuracy"))
+
+  (class :kami-cad-authoring/PrecisionSnap
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-cad-authoring/DomainGovernedArtifact])
+    (:primary-key :kami-cad-authoring/entityId)
+    (:required [:kami-cad-authoring/entityId :kami-cad-authoring/snapX :kami-cad-authoring/snapY :kami-cad-authoring/snapZ :kami-cad-authoring/referenceType])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded snapping event during authoring, capturing the snapped coordinate and the geometric reference used for alignment."))
+
+  (relation :kami-cad-authoring/projectContainsLoftSection
+    (:from :kami-cad-authoring/KamiProject)
+    (:to :kami-cad-authoring/LoftSection)
+    (:foreign-key :kami-cad-authoring/entityId))
+
+  (relation :kami-cad-authoring/sketchDrivesLoftSection
+    (:from :kami-cad-authoring/DimensionalSketch)
+    (:to :kami-cad-authoring/LoftSection)
+    (:foreign-key :kami-cad-authoring/entityId))
+
+  (relation :kami-cad-authoring/loftSectionProducesSolid
+    (:from :kami-cad-authoring/LoftSection)
+    (:to :kami-cad-authoring/ExtrudedSolid)
+    (:foreign-key :kami-cad-authoring/entityId))
+
+  (relation :kami-cad-authoring/projectRecordsFeatureHistory
+    (:from :kami-cad-authoring/KamiProject)
+    (:to :kami-cad-authoring/FeatureHistoryEntry)
+    (:foreign-key :kami-cad-authoring/entityId))
+
+  (relation :kami-cad-authoring/featureHistoryReferencesSnap
+    (:from :kami-cad-authoring/FeatureHistoryEntry)
+    (:to :kami-cad-authoring/PrecisionSnap)
+    (:foreign-key :kami-cad-authoring/entityId))
+
+  (action :kami-cad-authoring/migrate-project-document
+    (:target :kami-cad-authoring/KamiProject)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Migrate a project document from an older :kami/version (1–4 or bare section vector) to the current version 5 schema."))
+
+  (action :kami-cad-authoring/solve-dimensional-sketch
+    (:target :kami-cad-authoring/DimensionalSketch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invoke the kami-engine-cad solver to compute a valid solution for the constrained construction sketch."))
+
+  (action :kami-cad-authoring/extrude-loft-section
+    (:target :kami-cad-authoring/ExtrudedSolid)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Extrude a loft section into a solid body via the geometry kernel, optionally applying a Boolean operation."))
+
+  (action :kami-cad-authoring/record-feature-history
+    (:target :kami-cad-authoring/FeatureHistoryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append a new immutable entry to the parametric feature tree for non-destructive editing and replay."))
+
+  (action :kami-cad-authoring/capture-precision-snap
+    (:target :kami-cad-authoring/PrecisionSnap)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a snapping event during authoring, capturing the snapped coordinate and geometric reference."))
+
+)
