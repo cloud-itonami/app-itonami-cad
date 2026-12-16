@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace extrudeLoftSection {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    booleanOperationType: {
-      displayName: 'BooleanOperationType';
+    booleanOperation: {
+      displayName: 'BooleanOperation';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,6 +47,12 @@ export namespace extrudeLoftSection {
       nullable: false;
       type: 'string';
     };
+    extrusionDepth: {
+      displayName: 'ExtrusionDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -52,6 +64,18 @@ export namespace extrudeLoftSection {
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     surfaceArea: {
       displayName: 'SurfaceArea';
@@ -80,10 +104,12 @@ export namespace extrudeLoftSection {
   };
 
   /**
-   * Extrude a loft section into a solid body via the geometry kernel, optionally applying a Boolean operation.
+   * Creates a new extruded solid from the selected loft section profile at the specified depth.
    */
   export interface Params {
-    readonly booleanOperationType: ActionParam.PrimitiveType<'string'>;
+    readonly booleanOperation?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -93,9 +119,15 @@ export namespace extrudeLoftSection {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly extrusionDepth: ActionParam.PrimitiveType<'double'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isManifold?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly surfaceArea: ActionParam.PrimitiveType<'double'>;
 
@@ -109,7 +141,7 @@ export namespace extrudeLoftSection {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Extrude a loft section into a solid body via the geometry kernel, optionally applying a Boolean operation.
+     * Creates a new extruded solid from the selected loft section profile at the specified depth.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: extrudeLoftSection.Params,
@@ -124,19 +156,23 @@ export namespace extrudeLoftSection {
 }
 
 /**
- * Extrude a loft section into a solid body via the geometry kernel, optionally applying a Boolean operation.
+ * Creates a new extruded solid from the selected loft section profile at the specified depth.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} booleanOperationType
+ * @param {ActionParam.PrimitiveType<"string">} [booleanOperation]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} extrusionDepth
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isManifold]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} surfaceArea
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace extrudeLoftSection {
 export interface extrudeLoftSection extends ActionDefinition<extrudeLoftSection.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'extrudeLoftSection';
-    description: 'Extrude a loft section into a solid body via the geometry kernel, optionally applying a Boolean operation.';
+    description: 'Creates a new extruded solid from the selected loft section profile at the specified depth.';
     displayName: 'Extrude Loft Section';
     modifiedEntities: {
       ExtrudedSolid: {

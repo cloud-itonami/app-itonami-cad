@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FeatureHistoryEntry } from './FeatureHistoryEntry.js';
+import type { KamiProject } from './KamiProject.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace PrecisionSnap {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'referenceType'
-    | 'snapX'
-    | 'snapY'
-    | 'snapZ'
+    | 'lastSnapAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'snapCount'
+    | 'snapType'
+    | 'tolerance'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly referencingFeature: $SingleLinkAccessor<FeatureHistoryEntry>;
+    readonly parentProject: $SingleLinkAccessor<KamiProject>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +76,39 @@ export namespace PrecisionSnap {
     /**
      *   property status: active
      *
-     *   display name: 'ReferenceType'
+     *   display name: 'LastSnapAt'
      */
-    readonly referenceType: $PropType['string'] | undefined;
+    readonly lastSnapAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapX'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly snapX: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapY'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly snapY: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapZ'
+     *   display name: 'SnapCount'
      */
-    readonly snapZ: $PropType['double'] | undefined;
+    readonly snapCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SnapType'
+     */
+    readonly snapType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Tolerance'
+     */
+    readonly tolerance: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface PrecisionSnap extends $ObjectTypeDefinition {
     strictProps: PrecisionSnap.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PrecisionSnap';
-    description: 'A recorded snapping event during authoring, capturing the snapped coordinate and the geometric reference used for alignment.';
-    displayName: 'Precision Snap Event';
+    description: 'A recorded snap event that constrains a point or edge to a geometric reference.';
+    displayName: 'Precision Snap';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface PrecisionSnap extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencingFeature: $ObjectMetadata.Link<FeatureHistoryEntry, false>;
+      parentProject: $ObjectMetadata.Link<KamiProject, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +211,39 @@ export interface PrecisionSnap extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReferenceType'
+       *   display name: 'LastSnapAt'
        */
-      referenceType: $PropertyDef<'string', 'nullable', 'single'>;
+      lastSnapAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapX'
+       *   display name: 'OntologyVerificationState'
        */
-      snapX: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapY'
+       *   display name: 'RepositoryAnchorId'
        */
-      snapY: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapZ'
+       *   display name: 'SnapCount'
        */
-      snapZ: $PropertyDef<'double', 'nullable', 'single'>;
+      snapCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SnapType'
+       */
+      snapType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Tolerance'
+       */
+      tolerance: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

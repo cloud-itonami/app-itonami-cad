@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { LoftSection } from './LoftSection.js';
+import type { FeatureHistoryEntry } from './FeatureHistoryEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +18,40 @@ import type {
 
 export namespace ExtrudedSolid {
   export type PropertyKeys =
-    | 'booleanOperationType'
+    | 'booleanOperation'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'extrusionDepth'
     | 'governanceStatus'
     | 'isManifold'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'surfaceArea'
     | 'updatedAt'
     | 'validationDigest'
     | 'volume';
 
   export interface Links {
-    readonly sourceSection: $SingleLinkAccessor<LoftSection>;
+    readonly contributingSection: $SingleLinkAccessor<LoftSection>;
+    readonly historyEntries: FeatureHistoryEntry.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BooleanOperationType'
+     *   display name: 'BooleanOperation'
      */
-    readonly booleanOperationType: $PropType['string'] | undefined;
+    readonly booleanOperation: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,6 +79,12 @@ export namespace ExtrudedSolid {
     /**
      *   property status: active
      *
+     *   display name: 'ExtrusionDepth'
+     */
+    readonly extrusionDepth: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -76,6 +94,18 @@ export namespace ExtrudedSolid {
      *   display name: 'IsManifold'
      */
     readonly isManifold: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface ExtrudedSolid extends $ObjectTypeDefinition {
     strictProps: ExtrudedSolid.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ExtrudedSolid';
-    description: 'A solid body produced by extruding a loft section, potentially combined with other solids via Boolean operations.';
+    description: 'A solid body produced by extruding a sketch profile or lofting between sections.';
     displayName: 'Extruded Solid';
     icon: {
       type: 'blueprint';
@@ -139,13 +169,14 @@ export interface ExtrudedSolid extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceSection: $ObjectMetadata.Link<LoftSection, false>;
+      contributingSection: $ObjectMetadata.Link<LoftSection, false>;
+      historyEntries: $ObjectMetadata.Link<FeatureHistoryEntry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +185,15 @@ export interface ExtrudedSolid extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BooleanOperationType'
+       *   display name: 'BooleanOperation'
        */
-      booleanOperationType: $PropertyDef<'string', 'nullable', 'single'>;
+      booleanOperation: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,6 +221,12 @@ export interface ExtrudedSolid extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExtrusionDepth'
+       */
+      extrusionDepth: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,6 +236,18 @@ export interface ExtrudedSolid extends $ObjectTypeDefinition {
        *   display name: 'IsManifold'
        */
       isManifold: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

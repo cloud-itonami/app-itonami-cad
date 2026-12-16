@@ -14,8 +14,10 @@ export {
   DimensionalSketch,
   ExtrudedSolid,
   FeatureHistoryEntry,
+  RepositoryAnchor,
   KamiProject,
   LoftSection,
+  SekaiShushuDomain,
   PrecisionSnap,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace capturePrecisionSnap {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,26 +47,38 @@ export namespace capturePrecisionSnap {
       nullable: false;
       type: 'string';
     };
-    referenceType: {
-      displayName: 'ReferenceType';
+    lastSnapAt: {
+      displayName: 'LastSnapAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    snapX: {
-      displayName: 'SnapX';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    snapCount: {
+      displayName: 'SnapCount';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
     };
-    snapY: {
-      displayName: 'SnapY';
+    snapType: {
+      displayName: 'SnapType';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
-    snapZ: {
-      displayName: 'SnapZ';
+    tolerance: {
+      displayName: 'Tolerance';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -80,9 +98,11 @@ export namespace capturePrecisionSnap {
   };
 
   /**
-   * Record a snapping event during authoring, capturing the snapped coordinate and geometric reference.
+   * Records a new snap event when a user snaps a point to a geometric reference during sketch editing.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +113,17 @@ export namespace capturePrecisionSnap {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly referenceType?: ActionParam.PrimitiveType<'string'> | null;
+    readonly lastSnapAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly snapX: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly snapY: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly snapZ: ActionParam.PrimitiveType<'double'>;
+    readonly snapCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly snapType: ActionParam.PrimitiveType<'string'>;
+
+    readonly tolerance: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace capturePrecisionSnap {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a snapping event during authoring, capturing the snapped coordinate and geometric reference.
+     * Records a new snap event when a user snaps a point to a geometric reference during sketch editing.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: capturePrecisionSnap.Params,
@@ -124,28 +148,31 @@ export namespace capturePrecisionSnap {
 }
 
 /**
- * Record a snapping event during authoring, capturing the snapped coordinate and geometric reference.
+ * Records a new snap event when a user snaps a point to a geometric reference during sketch editing.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [referenceType]
- * @param {ActionParam.PrimitiveType<"double">} snapX
- * @param {ActionParam.PrimitiveType<"double">} snapY
- * @param {ActionParam.PrimitiveType<"double">} snapZ
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSnapAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} snapCount
+ * @param {ActionParam.PrimitiveType<"string">} snapType
+ * @param {ActionParam.PrimitiveType<"double">} tolerance
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface capturePrecisionSnap extends ActionDefinition<capturePrecisionSnap.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'capturePrecisionSnap';
-    description: 'Record a snapping event during authoring, capturing the snapped coordinate and geometric reference.';
+    description: 'Records a new snap event when a user snaps a point to a geometric reference during sketch editing.';
     displayName: 'Capture Precision Snap';
     modifiedEntities: {
       PrecisionSnap: {

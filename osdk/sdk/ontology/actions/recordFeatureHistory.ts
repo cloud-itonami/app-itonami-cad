@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordFeatureHistory {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    appliedAt: {
-      displayName: 'AppliedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,20 +47,44 @@ export namespace recordFeatureHistory {
       nullable: false;
       type: 'string';
     };
-    isReplayable: {
-      displayName: 'IsReplayable';
+    isSuppressed: {
+      displayName: 'IsSuppressed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    operationKind: {
-      displayName: 'OperationKind';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    operationType: {
+      displayName: 'OperationType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sequenceNumber: {
-      displayName: 'SequenceNumber';
+    parameterDigest: {
+      displayName: 'ParameterDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recordedAt: {
+      displayName: 'RecordedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sequenceIndex: {
+      displayName: 'SequenceIndex';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -80,10 +104,10 @@ export namespace recordFeatureHistory {
   };
 
   /**
-   * Append a new immutable entry to the parametric feature tree for non-destructive editing and replay.
+   * Appends an immutable entry to the parametric feature tree capturing the current modeling operation.
    */
   export interface Params {
-    readonly appliedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +119,19 @@ export namespace recordFeatureHistory {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReplayable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSuppressed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly operationKind: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sequenceNumber: ActionParam.PrimitiveType<'integer'>;
+    readonly operationType: ActionParam.PrimitiveType<'string'>;
+
+    readonly parameterDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recordedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sequenceIndex: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace recordFeatureHistory {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Append a new immutable entry to the parametric feature tree for non-destructive editing and replay.
+     * Appends an immutable entry to the parametric feature tree capturing the current modeling operation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordFeatureHistory.Params,
@@ -124,28 +156,32 @@ export namespace recordFeatureHistory {
 }
 
 /**
- * Append a new immutable entry to the parametric feature tree for non-destructive editing and replay.
+ * Appends an immutable entry to the parametric feature tree capturing the current modeling operation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} appliedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReplayable]
- * @param {ActionParam.PrimitiveType<"string">} operationKind
- * @param {ActionParam.PrimitiveType<"integer">} sequenceNumber
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSuppressed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} operationType
+ * @param {ActionParam.PrimitiveType<"string">} [parameterDigest]
+ * @param {ActionParam.PrimitiveType<"timestamp">} recordedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} sequenceIndex
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordFeatureHistory extends ActionDefinition<recordFeatureHistory.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordFeatureHistory';
-    description: 'Append a new immutable entry to the parametric feature tree for non-destructive editing and replay.';
+    description: 'Appends an immutable entry to the parametric feature tree capturing the current modeling operation.';
     displayName: 'Record Feature History';
     modifiedEntities: {
       FeatureHistoryEntry: {

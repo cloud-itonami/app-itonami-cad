@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { KamiProject } from './KamiProject.js';
 import type { LoftSection } from './LoftSection.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,6 +18,7 @@ import type {
 
 export namespace DimensionalSketch {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'constraintCount'
     | 'createdAt'
     | 'egressPermitted'
@@ -24,16 +26,26 @@ export namespace DimensionalSketch {
     | 'executionMode'
     | 'governanceStatus'
     | 'isSolved'
-    | 'lineCount'
+    | 'lastSolvedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sketchName'
     | 'solverIterations'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly drivenSections: LoftSection.ObjectSet;
+    readonly loftSections: LoftSection.ObjectSet;
+    readonly parentProject: $SingleLinkAccessor<KamiProject>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +91,27 @@ export namespace DimensionalSketch {
     /**
      *   property status: active
      *
-     *   display name: 'LineCount'
+     *   display name: 'LastSolvedAt'
      */
-    readonly lineCount: $PropType['integer'] | undefined;
+    readonly lastSolvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SketchName'
+     */
+    readonly sketchName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +160,8 @@ export interface DimensionalSketch extends $ObjectTypeDefinition {
     strictProps: DimensionalSketch.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DimensionalSketch';
-    description: "The constrained 2D construction sketch (3 lines, 6 constraints) that drives every loft section's geometry through the kami-engine-cad solver.";
-    displayName: 'Constrained Construction Sketch';
+    description: 'A dimensionally-constrained 2D sketch used as a profile for lofting or extrusion.';
+    displayName: 'Dimensional Sketch';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +169,25 @@ export interface DimensionalSketch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivenSections: $ObjectMetadata.Link<LoftSection, true>;
+      loftSections: $ObjectMetadata.Link<LoftSection, true>;
+      parentProject: $ObjectMetadata.Link<KamiProject, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +233,27 @@ export interface DimensionalSketch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LineCount'
+       *   display name: 'LastSolvedAt'
        */
-      lineCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastSolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SketchName'
+       */
+      sketchName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KamiProject } from './KamiProject.js';
 import type { DimensionalSketch } from './DimensionalSketch.js';
 import type { ExtrudedSolid } from './ExtrudedSolid.js';
 import type {
@@ -19,25 +18,33 @@ import type {
 
 export namespace LoftSection {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'controlPointCount'
     | 'createdAt'
+    | 'degree'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isClosed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sectionIndex'
-    | 'sketchConstraintCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly drivingSketch: $SingleLinkAccessor<DimensionalSketch>;
-    readonly parentProject: $SingleLinkAccessor<KamiProject>;
-    readonly producedSolids: ExtrudedSolid.ObjectSet;
+    readonly solids: ExtrudedSolid.ObjectSet;
+    readonly sourceSketch: $SingleLinkAccessor<DimensionalSketch>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +57,12 @@ export namespace LoftSection {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Degree'
+     */
+    readonly degree: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +96,21 @@ export namespace LoftSection {
     /**
      *   property status: active
      *
-     *   display name: 'SectionIndex'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sectionIndex: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SketchConstraintCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sketchConstraintCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SectionIndex'
+     */
+    readonly sectionIndex: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +153,7 @@ export interface LoftSection extends $ObjectTypeDefinition {
     strictProps: LoftSection.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LoftSection';
-    description: 'A single cross-section profile within a loft, defined by control points and driven by the constrained construction sketch.';
+    description: 'A NURBS cross-section profile used in loft operations between sections.';
     displayName: 'Loft Section';
     icon: {
       type: 'blueprint';
@@ -143,20 +162,25 @@ export interface LoftSection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivingSketch: $ObjectMetadata.Link<DimensionalSketch, false>;
-      parentProject: $ObjectMetadata.Link<KamiProject, false>;
-      producedSolids: $ObjectMetadata.Link<ExtrudedSolid, true>;
+      solids: $ObjectMetadata.Link<ExtrudedSolid, true>;
+      sourceSketch: $ObjectMetadata.Link<DimensionalSketch, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,6 +193,12 @@ export interface LoftSection extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Degree'
+       */
+      degree: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,15 +232,21 @@ export interface LoftSection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SectionIndex'
+       *   display name: 'OntologyVerificationState'
        */
-      sectionIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SketchConstraintCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      sketchConstraintCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SectionIndex'
+       */
+      sectionIndex: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

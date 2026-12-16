@@ -2,7 +2,7 @@
   "actionTypes": {
     "capture-precision-snap": {
       "apiName": "capture-precision-snap",
-      "description": "Record a snapping event during authoring, capturing the snapped coordinate and geometric reference.",
+      "description": "Records a new snap event when a user snaps a point to a geometric reference during sketch editing.",
       "displayName": "Capture Precision Snap",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,39 +109,57 @@
             }
           }
         },
-        "referenceType": {
+        "lastSnapAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastSnapAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReferenceType",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "snapX": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SnapX",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "snapCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SnapCount",
           "required": true,
           "typeClasses": []
         },
-        "snapY": {
+        "snapType": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SnapY",
+          "displayName": "SnapType",
           "required": true,
           "typeClasses": []
         },
-        "snapZ": {
+        "tolerance": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SnapZ",
+          "displayName": "Tolerance",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "extrude-loft-section": {
       "apiName": "extrude-loft-section",
-      "description": "Extrude a loft section into a solid body via the geometry kernel, optionally applying a Boolean operation.",
+      "description": "Creates a new extruded solid from the selected loft section profile at the specified depth.",
       "displayName": "Extrude Loft Section",
       "operations": [
         {
@@ -169,13 +196,22 @@
         }
       ],
       "parameters": {
-        "booleanOperationType": {
+        "booleanOperation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BooleanOperationType",
-          "required": true,
+          "displayName": "BooleanOperation",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -231,6 +267,15 @@
               }
             }
           }
+        },
+        "extrusionDepth": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ExtrusionDepth",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -276,6 +321,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "surfaceArea": {
           "dataType": {
             "type": "double"
@@ -318,7 +381,7 @@
     },
     "migrate-project-document": {
       "apiName": "migrate-project-document",
-      "description": "Migrate a project document from an older :kami/version (1–4 or bare section vector) to the current version 5 schema.",
+      "description": "Upgrades a project document from an older :kami/version format to the current version 5 schema.",
       "displayName": "Migrate Project Document",
       "operations": [
         {
@@ -327,21 +390,30 @@
         }
       ],
       "parameters": {
+        "bundleCid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BundleCid",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "documentVersion": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DocumentVersion",
           "required": true,
           "typeClasses": []
         },
@@ -425,22 +497,22 @@
             }
           }
         },
-        "isMigrated": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsMigrated",
-          "required": false,
+          "displayName": "IsPublished",
+          "required": true,
           "typeClasses": []
         },
-        "lastModifiedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastModifiedAt",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "projectName": {
@@ -450,6 +522,24 @@
           "description": "",
           "displayName": "ProjectName",
           "required": true,
+          "typeClasses": []
+        },
+        "projectVersion": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ProjectVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +566,7 @@
     },
     "record-feature-history": {
       "apiName": "record-feature-history",
-      "description": "Append a new immutable entry to the parametric feature tree for non-destructive editing and replay.",
+      "description": "Appends an immutable entry to the parametric feature tree capturing the current modeling operation.",
       "displayName": "Record Feature History",
       "operations": [
         {
@@ -485,13 +575,13 @@
         }
       ],
       "parameters": {
-        "appliedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AppliedAt",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -583,30 +673,66 @@
             }
           }
         },
-        "isReplayable": {
+        "isSuppressed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReplayable",
+          "displayName": "IsSuppressed",
           "required": false,
           "typeClasses": []
         },
-        "operationKind": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OperationKind",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operationType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationType",
           "required": true,
           "typeClasses": []
         },
-        "sequenceNumber": {
+        "parameterDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ParameterDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RecordedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sequenceIndex": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "SequenceNumber",
+          "displayName": "SequenceIndex",
           "required": true,
           "typeClasses": []
         },
@@ -634,7 +760,7 @@
     },
     "solve-dimensional-sketch": {
       "apiName": "solve-dimensional-sketch",
-      "description": "Invoke the kami-engine-cad solver to compute a valid solution for the constrained construction sketch.",
+      "description": "Invokes the kami-engine-cad solver to converge the dimensionally-constrained sketch.",
       "displayName": "Solve Dimensional Sketch",
       "operations": [
         {
@@ -643,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "constraintCount": {
           "dataType": {
             "type": "integer"
@@ -750,12 +885,39 @@
           "required": true,
           "typeClasses": []
         },
-        "lineCount": {
+        "lastSolvedAt": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "LineCount",
+          "displayName": "LastSolvedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sketchName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SketchName",
           "required": true,
           "typeClasses": []
         },
@@ -793,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-cad under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DimensionalSketch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,9 +1066,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "drivenSections",
+          "apiName": "parentProject",
+          "cardinality": "ONE",
+          "displayName": "parentProject",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KamiProject.project-contains-sketch.DimensionalSketch",
+          "objectTypeApiName": "KamiProject",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "loftSections",
           "cardinality": "MANY",
-          "displayName": "drivenSections",
+          "displayName": "loftSections",
           "linkTypeRid": "ri.DimensionalSketch.sketch-drives-loft-section.LoftSection",
           "objectTypeApiName": "LoftSection",
           "status": "ACTIVE"
@@ -924,8 +1087,8 @@
         "aliases": [],
         "apiName": "DimensionalSketch",
         "datasources": [],
-        "description": "The constrained 2D construction sketch (3 lines, 6 constraints) that drives every loft section's geometry through the kami-engine-cad solver.",
-        "displayName": "Constrained Construction Sketch",
+        "description": "A dimensionally-constrained 2D sketch used as a profile for lofting or extrusion.",
+        "displayName": "Dimensional Sketch",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -934,6 +1097,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DimensionalSketch.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "constraintCount": {
             "dataType": {
               "type": "integer"
@@ -1018,12 +1193,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lineCount": {
+          "lastSolvedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "LineCount",
-            "rid": "ri.DimensionalSketch.lineCount",
+            "displayName": "LastSolvedAt",
+            "rid": "ri.DimensionalSketch.lastSolvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DimensionalSketch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DimensionalSketch.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sketchName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SketchName",
+            "rid": "ri.DimensionalSketch.sketchName",
             "status": {
               "type": "active"
             },
@@ -1076,7 +1287,7 @@
     "ExtrudedSolid": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1085,12 +1296,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceSection",
+          "apiName": "contributingSection",
           "cardinality": "ONE",
-          "displayName": "sourceSection",
+          "displayName": "contributingSection",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LoftSection.loft-section-produces-solid.ExtrudedSolid",
+          "linkTypeRid": "ri.LoftSection.loft-section-forms-solid.ExtrudedSolid",
           "objectTypeApiName": "LoftSection",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "historyEntries",
+          "cardinality": "MANY",
+          "displayName": "historyEntries",
+          "linkTypeRid": "ri.ExtrudedSolid.solid-has-history-entry.FeatureHistoryEntry",
+          "objectTypeApiName": "FeatureHistoryEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1098,7 +1317,7 @@
         "aliases": [],
         "apiName": "ExtrudedSolid",
         "datasources": [],
-        "description": "A solid body produced by extruding a loft section, potentially combined with other solids via Boolean operations.",
+        "description": "A solid body produced by extruding a sketch profile or lofting between sections.",
         "displayName": "Extruded Solid",
         "icon": {
           "color": "#2D72D2",
@@ -1108,12 +1327,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "booleanOperationType": {
+          "booleanOperation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BooleanOperationType",
-            "rid": "ri.ExtrudedSolid.booleanOperationType",
+            "displayName": "BooleanOperation",
+            "rid": "ri.ExtrudedSolid.booleanOperation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExtrudedSolid.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1168,6 +1399,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "extrusionDepth": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ExtrusionDepth",
+            "rid": "ri.ExtrudedSolid.extrusionDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1186,6 +1429,30 @@
             },
             "displayName": "IsManifold",
             "rid": "ri.ExtrudedSolid.isManifold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExtrudedSolid.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExtrudedSolid.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1250,7 +1517,7 @@
     "FeatureHistoryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1259,20 +1526,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "recordedProject",
+          "apiName": "parentSolid",
           "cardinality": "ONE",
-          "displayName": "recordedProject",
+          "displayName": "parentSolid",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KamiProject.project-records-feature-history.FeatureHistoryEntry",
-          "objectTypeApiName": "KamiProject",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "snapEvents",
-          "cardinality": "MANY",
-          "displayName": "snapEvents",
-          "linkTypeRid": "ri.FeatureHistoryEntry.feature-history-references-snap.PrecisionSnap",
-          "objectTypeApiName": "PrecisionSnap",
+          "linkTypeRid": "ri.ExtrudedSolid.solid-has-history-entry.FeatureHistoryEntry",
+          "objectTypeApiName": "ExtrudedSolid",
           "status": "ACTIVE"
         }
       ],
@@ -1280,7 +1539,7 @@
         "aliases": [],
         "apiName": "FeatureHistoryEntry",
         "datasources": [],
-        "description": "An immutable record of a single modeling operation in the parametric feature tree, enabling non-destructive editing and replay.",
+        "description": "An immutable record of a parametric modeling operation in the feature tree.",
         "displayName": "Feature History Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1290,12 +1549,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "appliedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AppliedAt",
-            "rid": "ri.FeatureHistoryEntry.appliedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FeatureHistoryEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1362,36 +1621,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReplayable": {
+          "isSuppressed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsReplayable",
-            "rid": "ri.FeatureHistoryEntry.isReplayable",
+            "displayName": "IsSuppressed",
+            "rid": "ri.FeatureHistoryEntry.isSuppressed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operationKind": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperationKind",
-            "rid": "ri.FeatureHistoryEntry.operationKind",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FeatureHistoryEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sequenceNumber": {
+          "operationType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperationType",
+            "rid": "ri.FeatureHistoryEntry.operationType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "parameterDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ParameterDigest",
+            "rid": "ri.FeatureHistoryEntry.parameterDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RecordedAt",
+            "rid": "ri.FeatureHistoryEntry.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FeatureHistoryEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sequenceIndex": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "SequenceNumber",
-            "rid": "ri.FeatureHistoryEntry.sequenceNumber",
+            "displayName": "SequenceIndex",
+            "rid": "ri.FeatureHistoryEntry.sequenceIndex",
             "status": {
               "type": "active"
             },
@@ -1432,7 +1739,7 @@
     "KamiProject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1441,19 +1748,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "loftSections",
+          "apiName": "sketches",
           "cardinality": "MANY",
-          "displayName": "loftSections",
-          "linkTypeRid": "ri.KamiProject.project-contains-loft-section.LoftSection",
-          "objectTypeApiName": "LoftSection",
+          "displayName": "sketches",
+          "linkTypeRid": "ri.KamiProject.project-contains-sketch.DimensionalSketch",
+          "objectTypeApiName": "DimensionalSketch",
           "status": "ACTIVE"
         },
         {
-          "apiName": "featureHistory",
+          "apiName": "precisionSnaps",
           "cardinality": "MANY",
-          "displayName": "featureHistory",
-          "linkTypeRid": "ri.KamiProject.project-records-feature-history.FeatureHistoryEntry",
-          "objectTypeApiName": "FeatureHistoryEntry",
+          "displayName": "precisionSnaps",
+          "linkTypeRid": "ri.KamiProject.project-uses-precision-snap.PrecisionSnap",
+          "objectTypeApiName": "PrecisionSnap",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-cad-authoring-to-repository-anchor.KamiProject",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-cad-authoring-to-canonical-parent.KamiProject",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1461,8 +1786,8 @@
         "aliases": [],
         "apiName": "KamiProject",
         "datasources": [],
-        "description": "A versioned project document (:kami/version 5) containing loft sections, control points, and the full authoring state for a CAD design.",
-        "displayName": "CAD Project Document",
+        "description": "Top-level CAD project document in :kami/version 5 format, owning loft sections, sketches, and extruded solids.",
+        "displayName": "Kami Project",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1471,24 +1796,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "bundleCid": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.KamiProject.createdAt",
+            "displayName": "BundleCid",
+            "rid": "ri.KamiProject.bundleCid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentVersion": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "DocumentVersion",
-            "rid": "ri.KamiProject.documentVersion",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KamiProject.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.KamiProject.createdAt",
             "status": {
               "type": "active"
             },
@@ -1543,24 +1880,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMigrated": {
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsMigrated",
-            "rid": "ri.KamiProject.isMigrated",
+            "displayName": "IsPublished",
+            "rid": "ri.KamiProject.isPublished",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.KamiProject.lastModifiedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KamiProject.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1573,6 +1910,30 @@
             },
             "displayName": "ProjectName",
             "rid": "ri.KamiProject.projectName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "projectVersion": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ProjectVersion",
+            "rid": "ri.KamiProject.projectVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KamiProject.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1613,7 +1974,7 @@
     "LoftSection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1622,28 +1983,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentProject",
+          "apiName": "sourceSketch",
           "cardinality": "ONE",
-          "displayName": "parentProject",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KamiProject.project-contains-loft-section.LoftSection",
-          "objectTypeApiName": "KamiProject",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "drivingSketch",
-          "cardinality": "ONE",
-          "displayName": "drivingSketch",
+          "displayName": "sourceSketch",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.DimensionalSketch.sketch-drives-loft-section.LoftSection",
           "objectTypeApiName": "DimensionalSketch",
           "status": "ACTIVE"
         },
         {
-          "apiName": "producedSolids",
+          "apiName": "solids",
           "cardinality": "MANY",
-          "displayName": "producedSolids",
-          "linkTypeRid": "ri.LoftSection.loft-section-produces-solid.ExtrudedSolid",
+          "displayName": "solids",
+          "linkTypeRid": "ri.LoftSection.loft-section-forms-solid.ExtrudedSolid",
           "objectTypeApiName": "ExtrudedSolid",
           "status": "ACTIVE"
         }
@@ -1652,7 +2004,7 @@
         "aliases": [],
         "apiName": "LoftSection",
         "datasources": [],
-        "description": "A single cross-section profile within a loft, defined by control points and driven by the constrained construction sketch.",
+        "description": "A NURBS cross-section profile used in loft operations between sections.",
         "displayName": "Loft Section",
         "icon": {
           "color": "#2D72D2",
@@ -1662,6 +2014,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LoftSection.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "controlPointCount": {
             "dataType": {
               "type": "integer"
@@ -1680,6 +2044,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.LoftSection.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "degree": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Degree",
+            "rid": "ri.LoftSection.degree",
             "status": {
               "type": "active"
             },
@@ -1746,24 +2122,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sectionIndex": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SectionIndex",
-            "rid": "ri.LoftSection.sectionIndex",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LoftSection.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sketchConstraintCount": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LoftSection.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sectionIndex": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "SketchConstraintCount",
-            "rid": "ri.LoftSection.sketchConstraintCount",
+            "displayName": "SectionIndex",
+            "rid": "ri.LoftSection.sectionIndex",
             "status": {
               "type": "active"
             },
@@ -1804,7 +2192,7 @@
     "PrecisionSnap": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1813,12 +2201,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "referencingFeature",
+          "apiName": "parentProject",
           "cardinality": "ONE",
-          "displayName": "referencingFeature",
+          "displayName": "parentProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FeatureHistoryEntry.feature-history-references-snap.PrecisionSnap",
-          "objectTypeApiName": "FeatureHistoryEntry",
+          "linkTypeRid": "ri.KamiProject.project-uses-precision-snap.PrecisionSnap",
+          "objectTypeApiName": "KamiProject",
           "status": "ACTIVE"
         }
       ],
@@ -1826,8 +2214,8 @@
         "aliases": [],
         "apiName": "PrecisionSnap",
         "datasources": [],
-        "description": "A recorded snapping event during authoring, capturing the snapped coordinate and the geometric reference used for alignment.",
-        "displayName": "Precision Snap Event",
+        "description": "A recorded snap event that constrains a point or edge to a geometric reference.",
+        "displayName": "Precision Snap",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1836,6 +2224,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PrecisionSnap.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1896,48 +2296,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "referenceType": {
+          "lastSnapAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastSnapAt",
+            "rid": "ri.PrecisionSnap.lastSnapAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReferenceType",
-            "rid": "ri.PrecisionSnap.referenceType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PrecisionSnap.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapX": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SnapX",
-            "rid": "ri.PrecisionSnap.snapX",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PrecisionSnap.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapY": {
+          "snapCount": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "SnapY",
-            "rid": "ri.PrecisionSnap.snapY",
+            "displayName": "SnapCount",
+            "rid": "ri.PrecisionSnap.snapCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapZ": {
+          "snapType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SnapType",
+            "rid": "ri.PrecisionSnap.snapType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tolerance": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SnapZ",
-            "rid": "ri.PrecisionSnap.snapZ",
+            "displayName": "Tolerance",
+            "rid": "ri.PrecisionSnap.tolerance",
             "status": {
               "type": "active"
             },
@@ -1974,54 +2398,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiCadAuthoringGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kamiCadAuthoringGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-cad-authoring-to-repository-anchor.KamiProject",
+          "objectTypeApiName": "KamiProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiCadAuthoringDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kamiCadAuthoringDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-cad-authoring-to-canonical-parent.KamiProject",
+          "objectTypeApiName": "KamiProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCad",
-    "description": "Ontology for the browser-based NURBS/CAD authoring workspace that orchestrates loft sections, constrained sketches, extruded solids, and feature history through the kami-engine-cad geometry kernel.",
+    "description": "Governed ontology for the kami-app-cad browser NURBS/CAD workspace, covering project documents, dimensional sketches, loft sections, extruded solids, feature history, and precision snaps.",
     "displayName": "Kami CAD Authoring Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cad-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
