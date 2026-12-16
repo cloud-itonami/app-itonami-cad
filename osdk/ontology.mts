@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,73 +34,144 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-cad under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objKamiProject = defineObject({
   apiName: "KamiProject",
-  displayName: "CAD Project Document",
-  pluralDisplayName: "CAD Project Documents",
-  description: "A versioned project document (:kami/version 5) containing loft sections, control points, and the full authoring state for a CAD design.",
+  displayName: "Kami Project",
+  pluralDisplayName: "Kami Projects",
+  description: "Top-level CAD project document in :kami/version 5 format, owning loft sections, sketches, and extruded solids.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    documentVersion: int(),
+    projectVersion: int(),
     projectName: str(),
-    lastModifiedAt: ts(),
-    isMigrated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isPublished: bool(),
+    bundleCid: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDimensionalSketch = defineObject({
+  apiName: "DimensionalSketch",
+  displayName: "Dimensional Sketch",
+  pluralDisplayName: "Dimensional Sketchs",
+  description: "A dimensionally-constrained 2D sketch used as a profile for lofting or extrusion.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sketchName: str(),
+    constraintCount: int(),
+    isSolved: bool(),
+    solverIterations: int(),
+    lastSolvedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,7 +181,7 @@ export const objLoftSection = defineObject({
   apiName: "LoftSection",
   displayName: "Loft Section",
   pluralDisplayName: "Loft Sections",
-  description: "A single cross-section profile within a loft, defined by control points and driven by the constrained construction sketch.",
+  description: "A NURBS cross-section profile used in loft operations between sections.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -115,35 +189,15 @@ export const objLoftSection = defineObject({
     entityId: str(),
     sectionIndex: int(),
     controlPointCount: int(),
+    degree: int(),
     isClosed: bool(),
-    sketchConstraintCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDimensionalSketch = defineObject({
-  apiName: "DimensionalSketch",
-  displayName: "Constrained Construction Sketch",
-  pluralDisplayName: "Constrained Construction Sketchs",
-  description: "The constrained 2D construction sketch (3 lines, 6 constraints) that drives every loft section's geometry through the kami-engine-cad solver.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    lineCount: int(),
-    constraintCount: int(),
-    isSolved: bool(),
-    solverIterations: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,20 +207,24 @@ export const objExtrudedSolid = defineObject({
   apiName: "ExtrudedSolid",
   displayName: "Extruded Solid",
   pluralDisplayName: "Extruded Solids",
-  description: "A solid body produced by extruding a loft section, potentially combined with other solids via Boolean operations.",
+  description: "A solid body produced by extruding a sketch profile or lofting between sections.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    extrusionDepth: dbl(),
     volume: dbl(),
     surfaceArea: dbl(),
-    booleanOperationType: str(),
     isManifold: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    booleanOperation: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,20 +234,24 @@ export const objFeatureHistoryEntry = defineObject({
   apiName: "FeatureHistoryEntry",
   displayName: "Feature History Entry",
   pluralDisplayName: "Feature History Entrys",
-  description: "An immutable record of a single modeling operation in the parametric feature tree, enabling non-destructive editing and replay.",
+  description: "An immutable record of a parametric modeling operation in the feature tree.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sequenceNumber: int(),
-    operationKind: str(),
-    appliedAt: ts(),
-    isReplayable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    operationType: str(),
+    sequenceIndex: int(),
+    recordedAt: ts(),
+    isSuppressed: bool(),
+    parameterDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -197,40 +259,43 @@ export const objFeatureHistoryEntry = defineObject({
 
 export const objPrecisionSnap = defineObject({
   apiName: "PrecisionSnap",
-  displayName: "Precision Snap Event",
-  pluralDisplayName: "Precision Snap Events",
-  description: "A recorded snapping event during authoring, capturing the snapped coordinate and the geometric reference used for alignment.",
+  displayName: "Precision Snap",
+  pluralDisplayName: "Precision Snaps",
+  description: "A recorded snap event that constrains a point or edge to a geometric reference.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    snapX: dbl(),
-    snapY: dbl(),
-    snapZ: dbl(),
-    referenceType: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    snapType: str(),
+    tolerance: dbl(),
+    snapCount: int(),
+    lastSnapAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkProjectContainsLoftSection = defineLink({
-  apiName: "projectContainsLoftSection",
+export const linkProjectContainsSketch = defineLink({
+  apiName: "projectContainsSketch",
   one: {
     object: objKamiProject,
     metadata: {
-      apiName: "loftSections",
-      displayName: "loftSections",
-      pluralDisplayName: "loftSections",
+      apiName: "sketches",
+      displayName: "sketches",
+      pluralDisplayName: "sketches",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLoftSection,
+    object: objDimensionalSketch,
     metadata: {
       apiName: "parentProject",
       displayName: "parentProject",
@@ -246,123 +311,150 @@ export const linkSketchDrivesLoftSection = defineLink({
   one: {
     object: objDimensionalSketch,
     metadata: {
-      apiName: "drivenSections",
-      displayName: "drivenSections",
-      pluralDisplayName: "drivenSections",
+      apiName: "loftSections",
+      displayName: "loftSections",
+      pluralDisplayName: "loftSections",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objLoftSection,
     metadata: {
-      apiName: "drivingSketch",
-      displayName: "drivingSketch",
-      pluralDisplayName: "drivingSketch",
+      apiName: "sourceSketch",
+      displayName: "sourceSketch",
+      pluralDisplayName: "sourceSketch",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkLoftSectionProducesSolid = defineLink({
-  apiName: "loftSectionProducesSolid",
+export const linkLoftSectionFormsSolid = defineLink({
+  apiName: "loftSectionFormsSolid",
   one: {
     object: objLoftSection,
     metadata: {
-      apiName: "producedSolids",
-      displayName: "producedSolids",
-      pluralDisplayName: "producedSolids",
+      apiName: "solids",
+      displayName: "solids",
+      pluralDisplayName: "solids",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objExtrudedSolid,
     metadata: {
-      apiName: "sourceSection",
-      displayName: "sourceSection",
-      pluralDisplayName: "sourceSection",
+      apiName: "contributingSection",
+      displayName: "contributingSection",
+      pluralDisplayName: "contributingSection",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProjectRecordsFeatureHistory = defineLink({
-  apiName: "projectRecordsFeatureHistory",
+export const linkSolidHasHistoryEntry = defineLink({
+  apiName: "solidHasHistoryEntry",
   one: {
-    object: objKamiProject,
+    object: objExtrudedSolid,
     metadata: {
-      apiName: "featureHistory",
-      displayName: "featureHistory",
-      pluralDisplayName: "featureHistory",
+      apiName: "historyEntries",
+      displayName: "historyEntries",
+      pluralDisplayName: "historyEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFeatureHistoryEntry,
     metadata: {
-      apiName: "recordedProject",
-      displayName: "recordedProject",
-      pluralDisplayName: "recordedProject",
+      apiName: "parentSolid",
+      displayName: "parentSolid",
+      pluralDisplayName: "parentSolid",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFeatureHistoryReferencesSnap = defineLink({
-  apiName: "featureHistoryReferencesSnap",
+export const linkProjectUsesPrecisionSnap = defineLink({
+  apiName: "projectUsesPrecisionSnap",
   one: {
-    object: objFeatureHistoryEntry,
+    object: objKamiProject,
     metadata: {
-      apiName: "snapEvents",
-      displayName: "snapEvents",
-      pluralDisplayName: "snapEvents",
+      apiName: "precisionSnaps",
+      displayName: "precisionSnaps",
+      pluralDisplayName: "precisionSnaps",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objPrecisionSnap,
     metadata: {
-      apiName: "referencingFeature",
-      displayName: "referencingFeature",
-      pluralDisplayName: "referencingFeature",
+      apiName: "parentProject",
+      displayName: "parentProject",
+      pluralDisplayName: "parentProject",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionMigrateProjectDocument = defineCreateObjectAction({
-  objectType: objKamiProject,
-  apiName: "migrate-project-document",
-  displayName: "Migrate Project Document",
-  description: "Migrate a project document from an older :kami/version (1–4 or bare section vector) to the current version 5 schema.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    documentVersion: reqInt(),
-    projectName: reqStr(),
-    lastModifiedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kamiCadAuthoringToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kamiCadAuthoringGovernedRecords",
+      displayName: "kamiCadAuthoringGovernedRecords",
+      pluralDisplayName: "kamiCadAuthoringGovernedRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objKamiProject,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionSolveDimensionalSketch = defineCreateObjectAction({
-  objectType: objDimensionalSketch,
-  apiName: "solve-dimensional-sketch",
-  displayName: "Solve Dimensional Sketch",
-  description: "Invoke the kami-engine-cad solver to compute a valid solution for the constrained construction sketch.",
+export const linkToCanonicalParent = defineLink({
+  apiName: "kamiCadAuthoringToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kamiCadAuthoringDomainItems",
+      displayName: "kamiCadAuthoringDomainItems",
+      pluralDisplayName: "kamiCadAuthoringDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKamiProject,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionCapturePrecisionSnap = defineCreateObjectAction({
+  objectType: objPrecisionSnap,
+  apiName: "capture-precision-snap",
+  displayName: "Capture Precision Snap",
+  description: "Records a new snap event when a user snaps a point to a geometric reference during sketch editing.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    lineCount: reqInt(),
-    constraintCount: reqInt(),
-    isSolved: reqBool(),
+    snapType: reqStr(),
+    tolerance: reqDbl(),
+    snapCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -375,13 +467,32 @@ export const actionExtrudeLoftSection = defineCreateObjectAction({
   objectType: objExtrudedSolid,
   apiName: "extrude-loft-section",
   displayName: "Extrude Loft Section",
-  description: "Extrude a loft section into a solid body via the geometry kernel, optionally applying a Boolean operation.",
+  description: "Creates a new extruded solid from the selected loft section profile at the specified depth.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    extrusionDepth: reqDbl(),
     volume: reqDbl(),
     surfaceArea: reqDbl(),
-    booleanOperationType: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionMigrateProjectDocument = defineCreateObjectAction({
+  objectType: objKamiProject,
+  apiName: "migrate-project-document",
+  displayName: "Migrate Project Document",
+  description: "Upgrades a project document from an older :kami/version format to the current version 5 schema.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    projectVersion: reqInt(),
+    projectName: reqStr(),
+    isPublished: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,13 +505,13 @@ export const actionRecordFeatureHistory = defineCreateObjectAction({
   objectType: objFeatureHistoryEntry,
   apiName: "record-feature-history",
   displayName: "Record Feature History",
-  description: "Append a new immutable entry to the parametric feature tree for non-destructive editing and replay.",
+  description: "Appends an immutable entry to the parametric feature tree capturing the current modeling operation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sequenceNumber: reqInt(),
-    operationKind: reqStr(),
-    appliedAt: reqTs(),
+    operationType: reqStr(),
+    sequenceIndex: reqInt(),
+    recordedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -409,17 +520,17 @@ export const actionRecordFeatureHistory = defineCreateObjectAction({
   },
 });
 
-export const actionCapturePrecisionSnap = defineCreateObjectAction({
-  objectType: objPrecisionSnap,
-  apiName: "capture-precision-snap",
-  displayName: "Capture Precision Snap",
-  description: "Record a snapping event during authoring, capturing the snapped coordinate and geometric reference.",
+export const actionSolveDimensionalSketch = defineCreateObjectAction({
+  objectType: objDimensionalSketch,
+  apiName: "solve-dimensional-sketch",
+  displayName: "Solve Dimensional Sketch",
+  description: "Invokes the kami-engine-cad solver to converge the dimensionally-constrained sketch.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    snapX: reqDbl(),
-    snapY: reqDbl(),
-    snapZ: reqDbl(),
+    sketchName: reqStr(),
+    constraintCount: reqInt(),
+    isSolved: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

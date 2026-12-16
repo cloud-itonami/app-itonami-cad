@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LoftSection } from './LoftSection.js';
-import type { FeatureHistoryEntry } from './FeatureHistoryEntry.js';
+import type { DimensionalSketch } from './DimensionalSketch.js';
+import type { PrecisionSnap } from './PrecisionSnap.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +20,47 @@ import type {
 
 export namespace KamiProject {
   export type PropertyKeys =
+    | 'bundleCid'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'documentVersion'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMigrated'
-    | 'lastModifiedAt'
+    | 'isPublished'
+    | 'ontologyVerificationState'
     | 'projectName'
+    | 'projectVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly featureHistory: FeatureHistoryEntry.ObjectSet;
-    readonly loftSections: LoftSection.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly precisionSnaps: PrecisionSnap.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sketches: DimensionalSketch.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'BundleCid'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly bundleCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DocumentVersion'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly documentVersion: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +88,33 @@ export namespace KamiProject {
     /**
      *   property status: active
      *
-     *   display name: 'IsMigrated'
+     *   display name: 'IsPublished'
      */
-    readonly isMigrated: $PropType['boolean'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProjectName'
      */
     readonly projectName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProjectVersion'
+     */
+    readonly projectVersion: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,8 +157,8 @@ export interface KamiProject extends $ObjectTypeDefinition {
     strictProps: KamiProject.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KamiProject';
-    description: 'A versioned project document (:kami/version 5) containing loft sections, control points, and the full authoring state for a CAD design.';
-    displayName: 'CAD Project Document';
+    description: 'Top-level CAD project document in :kami/version 5 format, owning loft sections, sketches, and extruded solids.';
+    displayName: 'Kami Project';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,14 +166,16 @@ export interface KamiProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      featureHistory: $ObjectMetadata.Link<FeatureHistoryEntry, true>;
-      loftSections: $ObjectMetadata.Link<LoftSection, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      precisionSnaps: $ObjectMetadata.Link<PrecisionSnap, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sketches: $ObjectMetadata.Link<DimensionalSketch, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,15 +184,21 @@ export interface KamiProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'BundleCid'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      bundleCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DocumentVersion'
+       *   display name: 'CanonicalTargetId'
        */
-      documentVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +226,33 @@ export interface KamiProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMigrated'
+       *   display name: 'IsPublished'
        */
-      isMigrated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProjectName'
        */
       projectName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProjectVersion'
+       */
+      projectVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

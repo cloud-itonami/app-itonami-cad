@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace solveDimensionalSketch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     constraintCount: {
       displayName: 'ConstraintCount';
       multiplicity: false;
@@ -53,11 +59,29 @@ export namespace solveDimensionalSketch {
       nullable: false;
       type: 'boolean';
     };
-    lineCount: {
-      displayName: 'LineCount';
+    lastSolvedAt: {
+      displayName: 'LastSolvedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sketchName: {
+      displayName: 'SketchName';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     solverIterations: {
       displayName: 'SolverIterations';
@@ -80,9 +104,11 @@ export namespace solveDimensionalSketch {
   };
 
   /**
-   * Invoke the kami-engine-cad solver to compute a valid solution for the constrained construction sketch.
+   * Invokes the kami-engine-cad solver to converge the dimensionally-constrained sketch.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly constraintCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -97,7 +123,13 @@ export namespace solveDimensionalSketch {
 
     readonly isSolved: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lineCount: ActionParam.PrimitiveType<'integer'>;
+    readonly lastSolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sketchName: ActionParam.PrimitiveType<'string'>;
 
     readonly solverIterations?: ActionParam.PrimitiveType<'integer'> | null;
 
@@ -109,7 +141,7 @@ export namespace solveDimensionalSketch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Invoke the kami-engine-cad solver to compute a valid solution for the constrained construction sketch.
+     * Invokes the kami-engine-cad solver to converge the dimensionally-constrained sketch.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: solveDimensionalSketch.Params,
@@ -124,12 +156,13 @@ export namespace solveDimensionalSketch {
 }
 
 /**
- * Invoke the kami-engine-cad solver to compute a valid solution for the constrained construction sketch.
+ * Invokes the kami-engine-cad solver to converge the dimensionally-constrained sketch.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} constraintCount
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -137,7 +170,10 @@ export namespace solveDimensionalSketch {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isSolved
- * @param {ActionParam.PrimitiveType<"integer">} lineCount
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSolvedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sketchName
  * @param {ActionParam.PrimitiveType<"integer">} [solverIterations]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace solveDimensionalSketch {
 export interface solveDimensionalSketch extends ActionDefinition<solveDimensionalSketch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'solveDimensionalSketch';
-    description: 'Invoke the kami-engine-cad solver to compute a valid solution for the constrained construction sketch.';
+    description: 'Invokes the kami-engine-cad solver to converge the dimensionally-constrained sketch.';
     displayName: 'Solve Dimensional Sketch';
     modifiedEntities: {
       DimensionalSketch: {

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KamiProject } from './KamiProject.js';
-import type { PrecisionSnap } from './PrecisionSnap.js';
+import type { ExtrudedSolid } from './ExtrudedSolid.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,33 @@ import type {
 
 export namespace FeatureHistoryEntry {
   export type PropertyKeys =
-    | 'appliedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReplayable'
-    | 'operationKind'
-    | 'sequenceNumber'
+    | 'isSuppressed'
+    | 'ontologyVerificationState'
+    | 'operationType'
+    | 'parameterDigest'
+    | 'recordedAt'
+    | 'repositoryAnchorId'
+    | 'sequenceIndex'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly recordedProject: $SingleLinkAccessor<KamiProject>;
-    readonly snapEvents: PrecisionSnap.ObjectSet;
+    readonly parentSolid: $SingleLinkAccessor<ExtrudedSolid>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppliedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly appliedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +77,45 @@ export namespace FeatureHistoryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsReplayable'
+     *   display name: 'IsSuppressed'
      */
-    readonly isReplayable: $PropType['boolean'] | undefined;
+    readonly isSuppressed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationKind'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationKind: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SequenceNumber'
+     *   display name: 'OperationType'
      */
-    readonly sequenceNumber: $PropType['integer'] | undefined;
+    readonly operationType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ParameterDigest'
+     */
+    readonly parameterDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecordedAt'
+     */
+    readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SequenceIndex'
+     */
+    readonly sequenceIndex: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +158,7 @@ export interface FeatureHistoryEntry extends $ObjectTypeDefinition {
     strictProps: FeatureHistoryEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FeatureHistoryEntry';
-    description: 'An immutable record of a single modeling operation in the parametric feature tree, enabling non-destructive editing and replay.';
+    description: 'An immutable record of a parametric modeling operation in the feature tree.';
     displayName: 'Feature History Entry';
     icon: {
       type: 'blueprint';
@@ -141,14 +167,13 @@ export interface FeatureHistoryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      recordedProject: $ObjectMetadata.Link<KamiProject, false>;
-      snapEvents: $ObjectMetadata.Link<PrecisionSnap, true>;
+      parentSolid: $ObjectMetadata.Link<ExtrudedSolid, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +182,9 @@ export interface FeatureHistoryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AppliedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      appliedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +218,45 @@ export interface FeatureHistoryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReplayable'
+       *   display name: 'IsSuppressed'
        */
-      isReplayable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSuppressed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationKind'
+       *   display name: 'OntologyVerificationState'
        */
-      operationKind: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceNumber'
+       *   display name: 'OperationType'
        */
-      sequenceNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      operationType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ParameterDigest'
+       */
+      parameterDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecordedAt'
+       */
+      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SequenceIndex'
+       */
+      sequenceIndex: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
